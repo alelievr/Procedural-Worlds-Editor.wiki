@@ -26,8 +26,9 @@ namespace PW
 ```
 
 ## Function call order
+function name | description
 --- | ---
-OnNodeAwake() | run once, use it to initialize unserializable datas / temporary datas
+OnNodeAwake() | called once, use it to initialize unserializable datas / temporary datas
 OnNodeCreate() | just like OnNodeAwake but run just after
 OnNodeCreateOnce() | run once per instance never recalled.
 OnNodeProcess() | called to each Node process request (on Layout event / on request of chunkLoader / etc)
