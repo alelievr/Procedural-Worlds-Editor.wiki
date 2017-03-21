@@ -25,6 +25,14 @@ namespace PW
 }
 ```
 
+## Function call order
+--- | ---
+OnNodeAwake() | run once, use it to initialize unserializable datas / temporary datas
+OnNodeCreate() | just like OnNodeAwake but run just after
+OnNodeCreateOnce() | run once per instance never recalled.
+OnNodeProcess() | called to each Node process request (on Layout event / on request of chunkLoader / etc)
+OnNodeGUI() | called each editor frame to render the node GUI.
+
 ## Field attributes
 name | constructors | descriptions
 --- | --- | ---
