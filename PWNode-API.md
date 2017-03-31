@@ -64,3 +64,14 @@ PWNode function name | description
 `UpdatePropVisibility` | update the visibility of the anchor (VISIBLE, GONE or INVISIBLE)
 `GetPropLinkCount` | get the number of links connected to the anchor
 `GetAnchorRect` | get the anchor rect postion
+
+##PWNode bools
+name | description
+--- | ---
+`seedHasChanged` | true when seed just changed
+`positionHasChanged` | true when chunk position just changed
+`chunkSizeHasChanged` | true when chunk size just changed
+`inputHasChanged` | true when an Input was linked to your node
+`outputHasChanged` | true when an Output was linked to your node
+`justReloaded` | true the first frame after script compilation / play mode / editor mode change (when OnEnable is called).
+`notifyDataChanged` | always false, set it to true when you modify an internal property which affect output.
