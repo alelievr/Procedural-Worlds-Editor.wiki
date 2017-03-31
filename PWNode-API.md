@@ -65,7 +65,8 @@ PWNode function name | description
 `GetPropLinkCount` | get the number of links connected to the anchor
 `GetAnchorRect` | get the anchor rect postion
 
-##PWNode bools
+## PWNode bools
+
 name | description
 --- | ---
 `seedHasChanged` | true when seed just changed
