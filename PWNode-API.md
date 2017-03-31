@@ -75,4 +75,4 @@ name | description
 `inputHasChanged` | true when an Input was linked to your node
 `outputHasChanged` | true when an Output was linked to your node
 `justReloaded` | true the first frame after script compilation / play mode / editor mode change (when OnEnable is called).
-`notifyDataChanged` | always false, set it to true when you modify an internal property which affect output.
+`notifyDataChanged` | always false, set it to true when you modify an internal property which affect output. (must be called in `OnNodeGUI()`)
