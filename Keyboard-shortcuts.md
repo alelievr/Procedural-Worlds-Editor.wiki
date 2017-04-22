@@ -2,5 +2,8 @@
 
 OS | key
 --- | ---
-Windows, Linux | Control
-Mac | Command
+Windows, Linux | `Control`
+Mac | `Command`
+
+#Save the graph
+`S`
