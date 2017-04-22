@@ -1,9 +1,9 @@
-# Snapping:
+## Snapping:
 
 OS | key
 --- | ---
 Windows, Linux | `Control`
 Mac | `Command`
 
-# Save the graph
+## Save the graph
 `S`
