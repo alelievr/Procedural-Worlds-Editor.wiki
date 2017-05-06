@@ -17,7 +17,7 @@ MeshData | comming soon
 
 # Terrain materializers
 
-Terrain materilizers are used to render `ChunkData` inherited classes to a visual terrain.
+Terrain materializers are used to render `ChunkData` inherited classes to a visual terrain.
 We currently support: `PWTopDown2DTerrain` and `PWSideView2DTerrain`.  
 
 If you want to create your own terrain materializer, create a class inherited from `PWTerrainBase` and override the folowing functions:
