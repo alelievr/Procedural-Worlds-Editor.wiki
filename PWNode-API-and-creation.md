@@ -25,6 +25,20 @@ namespace PW
 }
 ```
 
+## ⚠️  Important !
+All node types must be registered in the `allNodeTypeList` field in the `PWNodeGraph` class, if your node type is not in this dictionary, the editor will crash during the graph computing.
+So just add the type of your node like this:
+```CSharp
+[System.NonSerializedAttribute]
+List< Type > allNodeTypeList = new List< Type > {
+	typeof(PWNodeSlider),
+	typeof(PWNodeAdd),
+	typeof(PWNodeDebugLog),
+	...
+	typeof(PWNodeYourClass),
+}
+```
+
 ## Function call order
 function name | description
 --- | ---
