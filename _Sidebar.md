@@ -1,4 +1,5 @@
 ### [The Editors](https://github.com/alelievr/Procedural-Worlds-Editor/wiki/The-editors)
+- [Quick-start](https://github.com/alelievr/Procedural-Worlds-Editor/wiki/Quick-start)
 - [World graph editor](https://github.com/alelievr/Procedural-Worlds-Editor/wiki/World-graph)
 - [Biome graph editor](https://github.com/alelievr/Procedural-Worlds-Editor/wiki/Biome-graph)
 - [Terrain inspectors](https://github.com/alelievr/Procedural-Worlds-Editor/wiki/Terrain-inspectors)
