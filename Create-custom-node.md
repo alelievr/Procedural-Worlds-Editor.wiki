@@ -96,7 +96,7 @@ name | description
 ## The node editor
 
 ## ⚠️  Important !
-All node types must be registered in the `allNodeTypeList` field in the `PWNodeGraph` class, if your node type is not in this dictionary, the editor will crash during the graph computing.
+All node types must be registered in the `allNodeTypeList` field in the `NodeTypeProvider` class, if your node type is not in this list, you'll have errors during the graph process phase.
 So just add the type of your node like this:
 ```csharp
 [System.NonSerializedAttribute]
@@ -108,12 +108,24 @@ List< Type > allNodeTypeList = new List< Type > {
 	typeof(PWNodeYourClass),
 }
 ```
+Also, if you want your node to be inside the node selector, you'll also need to add your node to the `nodeInfoList` list, like this:
+```csharp
+static List< NodeTypeInfoList > nodeInfoList = new List< NodeTypeInfoList >
+{
+    new NodeTypeInfoList(
+    new NodeTypeInfoList(WorldGraph | BiomeGraph, "Primitive types", ColorSchemeName.Alizarin,
+        "Slider", typeof(NodeSlider),
+        "Constant", typeof(NodeConstant),
+        ...
+        "Custom node", typeof(MyCustomNode), //here
+    ),
+    ...
+```
+You can whether add it to an existing category or create a new one, in that case you must specify in which graph it'll be available, the name of this category and the color scheme used for these nodes.
 
 ## Function call order
-function name | description
---- | ---
-OnNodeAwake() | called once, use it to initialize unserializable datas / temporary datas
-OnNodeCreate() | just like OnNodeAwake but run just after
-OnNodeCreateOnce() | run once per instance never recalled.
-OnNodeProcess() | called to each Node process request (on Layout event / on request of chunkLoader / etc)
-OnNodeGUI() | called each editor frame to render the node GUI.
+
++ OnNodeCreate() 
++ OnNodeEnable()
++ OnNodeProcessOnce()
++ OnNodeProcess()
