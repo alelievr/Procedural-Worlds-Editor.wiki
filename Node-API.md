@@ -1,68 +1,14 @@
-## Custom node creation using PW:
-
-Here is the base code you will need to implement a new node:
-``` csharp
-using UnityEditor;
-
-namespace PW
-{
-	public class PWNodeDebugLog : PWNode {
-
-		public override void OnNodeCreate()
-		{
-			name = "new node";
-		}
-
-		public override void OnNodeGUI()
-		{
-		}
-
-		public override void OnNodeProcess()
-		{
-		}
-
-	}
-}
-```
-
-## ⚠️  Important !
-All node types must be registered in the `allNodeTypeList` field in the `PWNodeGraph` class, if your node type is not in this dictionary, the editor will crash during the graph computing.
-So just add the type of your node like this:
-```CSharp
-[System.NonSerializedAttribute]
-List< Type > allNodeTypeList = new List< Type > {
-	typeof(PWNodeSlider),
-	typeof(PWNodeAdd),
-	typeof(PWNodeDebugLog),
-	...
-	typeof(PWNodeYourClass),
-}
-```
-
-## Function call order
-function name | description
---- | ---
-OnNodeAwake() | called once, use it to initialize unserializable datas / temporary datas
-OnNodeCreate() | just like OnNodeAwake but run just after
-OnNodeCreateOnce() | run once per instance never recalled.
-OnNodeProcess() | called to each Node process request (on Layout event / on request of chunkLoader / etc)
-OnNodeGUI() | called each editor frame to render the node GUI.
-
 ## Field attributes
 name | constructors | descriptions
 --- | --- | ---
-`PWInput` | `()`, `(string name)` | input field, this field will be displayed as an anchor left outside of the window, `name` is to specify the anchor name (max 4 chars)
-`PWOutput` | `()`, `(string name)` | same as PWInput but in output.
-`PWOffset` | `(int x, int y)`, `(int y)` | add a visual offset to decal the anchor position
-`PWColor` | `(float r, float g, float b)`, `(float r, float g, float b, float a)` | background color of the anchor
-`PWMultiple` | `(int min, int max, params Type[] allowedTypes)`, `(int min, params Type[] allowedTypes)`, `(params Type[] allowedTypes)` | *
-`PWGeneric` | `(param Type[] allowedTypes)` | allow multiple types in one variable.
-`PWMirror` | `(string fieldName)` | not implemented
+`Input` | `()`, `(string name)` | input field, this field will be displayed as an anchor left outside of the window, `name` is to specify the anchor name (max 4 chars)
+`Output` | `()`, `(string name)` | same as PWInput but in output
+`Offset` | `(int x, int y)`, `(int y)` | add a visual offset to decal the anchor position
+`Color` | `(float r, float g, float b)`, `(float r, float g, float b, float a)` | background color of the anchor
+`Visibility` | `(Visibility v)` | visibility of the anchor
 
 ## Functions
-`OnNodeCreate`: this function will be called when your new node is instantiated.  
-`OnNodeGUI`:  is used to draw the GUI of your node, here use EditorGUILayout function family.  
-`OnNodeProcess`: is called whenever PW needs to generate a chunk of terrain, in this function you can compute everything you want and store the result in PWOutput variables.  
+TODO
 
 ## Anchors manipulations
 All anchor manipulation function takes 2 parameters (+1 optional):
